@@ -21,36 +21,35 @@ html {
 
 #name {
     text-align: center;
-    font-size: 40pt;
-    margin: 20px;
+    font-size: clamp(2rem, 4rem, 3.2vw);
+    margin: 10px;
 }
 
 #controls {
     display: flex;
     justify-content: center;
-    gap: 0.5rem;
-    margin: 20px;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    padding: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .btn-big {
-    /* Layout & Touch Target */
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    flex: 1 1 0;
+    gap: 0.375rem;
+    min-width: 0;
+    max-width: 12rem;
     min-height: 3.25rem;
-    /* Exceeds the 44px mobile touch standard */
-    padding: 1rem 2rem;
-
-    /* Typography */
+    padding: 0.75rem clamp(0.5rem, 3vw, 2rem);
     font-family: inherit;
-    font-size: 1.125rem;
+    font-size: clamp(0.875rem, 3.2vw, 1.125rem);
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
-
-    /* Visuals */
     background-color: #2563eb;
     color: #ffffff;
     border: 2px solid transparent;
@@ -58,8 +57,6 @@ html {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     cursor: pointer;
     user-select: none;
-
-    /* Smooth Interaction */
     transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
 }
 

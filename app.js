@@ -99,6 +99,7 @@ const MapConstructor = maplibregl.default?.Map || maplibregl.Map;
 
 const map = new MapConstructor({
     container: 'map',
+    attributionControl: false,
     bounds: bbox,
     fitBoundsOptions: {
         padding: 40
@@ -126,6 +127,7 @@ const map = new MapConstructor({
 });
 map.dragPan.disable()
 map.scrollZoom.disable()
+map.addControl(new maplibregl.AttributionControl(), 'top-left')
 
 
 // Release resources
