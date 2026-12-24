@@ -64,9 +64,11 @@ export async function generateFeatureCollection(query) {
 document.getElementById("new-polygon").addEventListener('click', async () => {
     const [newBbox, newFeatureCollection] = await generateFeatureCollection(initial_query)
     name_div.classList.add('hidden')
-    name_div.innerText = newFeatureCollection.features[0].properties.name
+    const newName = newFeatureCollection.features[0].properties.name
+    name_div.innerText = newName
     const source = map.getSource('us-states')
     source.setData(newFeatureCollection)
+    map.setFilter('selected-state-fill', ['==', ['get', 'name'], newName])
     map.fitBounds(newBbox, {
         padding: 40,
         duration: 0
@@ -95,7 +97,8 @@ document.getElementById("hint").addEventListener('click', async () => {
 })
 
 const [bbox, featureCollection] = await generateFeatureCollection(initial_query)
-name_div.innerText = featureCollection.features[0].properties.name
+const name = featureCollection.features[0].properties.name
+name_div.innerText = name
 
 const MapConstructor = maplibregl.default?.Map || maplibregl.Map;
 
@@ -115,6 +118,16 @@ const map = new MapConstructor({
             }
         },
         layers: [
+            {
+                id: 'selected-state-fill',
+                type: 'fill',
+                source: 'us-states',
+                filter: ['==', ['get', 'name'], name],
+                paint: {
+                    'fill-color': '#2563eb',
+                    'fill-opacity': 0.5
+                }
+            },
             {
                 id: 'states-outline',
                 type: 'line',
