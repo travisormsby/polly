@@ -29,12 +29,14 @@ await conn.query('INSTALL spatial; LOAD spatial;')
 const fileUrl = new URL(PARQUET_PATH, window.location.href).href;
 await db.registerFileURL('data.parquet', fileUrl, duckdb.DuckDBDataProtocol.HTTP, false)
 
+
+// Use bbox hack to clamp Alaska to western hemisphere 
 const initial_query = `
     SELECT 
         ST_AsGeoJSON(geom) AS geometry,
         ST_XMin(geom) AS min_x,
         ST_YMin(geom) AS min_y,
-        ST_XMax(geom) AS max_x,
+        LEAST(ST_XMax(geom), ST_XMin(geom) + 50) AS max_x,
         ST_YMax(geom) AS max_y,
         * EXCLUDE (geom)
     FROM read_parquet('data.parquet')
